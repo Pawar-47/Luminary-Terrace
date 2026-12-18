@@ -1,0 +1,4 @@
+-keep class com.luminary.core.model.** { *; }
+-keep class com.luminary.core.solver.** { *; }
+-keep class com.luminary.core.sim.** { *; }
+-dontwarn kotlinx.coroutines.**
