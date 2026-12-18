@@ -43,7 +43,7 @@ class TerraceSurfaceView @JvmOverloads constructor(
     private var downTile: Pair<Int, Int>? = null
     private var moved = false
 
-    private val frameCallback = Choreographer.FrameCallback { _ ->
+    private val frameCallback: Choreographer.FrameCallback = Choreographer.FrameCallback { _ ->
         if (attached && looping) {
             requestRender()
             choreographer.postFrameCallback(frameCallback)
