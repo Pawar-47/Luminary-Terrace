@@ -8,6 +8,7 @@ import com.luminary.core.model.Move
 import com.luminary.core.model.Tile
 import com.luminary.core.model.TileKind
 import com.luminary.core.model.inverse
+import com.luminary.core.sim.BoardMoves
 import com.luminary.core.solver.BeamWaterSolver
 import kotlin.random.Random
 
