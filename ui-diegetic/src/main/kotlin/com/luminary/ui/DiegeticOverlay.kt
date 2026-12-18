@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -339,8 +338,8 @@ private fun ChaptersScreen(
         Column(
             Modifier
                 .fillMaxHeight()
-                .fillMaxWidth()
                 .widthIn(max = 760.dp)
+                .fillMaxWidth()
                 .padding(18.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -427,8 +426,8 @@ private fun SettingsScreen(
     ) {
         Column(
             Modifier
-                .fillMaxWidth()
                 .widthIn(max = 620.dp)
+                .fillMaxWidth()
                 .padding(20.dp)
                 .verticalScroll(rememberScrollState())
         ) {

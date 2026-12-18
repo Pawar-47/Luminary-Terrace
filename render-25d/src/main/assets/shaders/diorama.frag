@@ -31,7 +31,7 @@ void main() {
 
     float ndl = max(dot(N, L), 0.0);
     float ndh = max(dot(N, H), 0.0);
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.0);
+    float fresnel = pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 4.0);
 
     vec3 warmSun = vec3(1.00, 0.91, 0.78);
     vec3 skyFill = vec3(0.42, 0.50, 0.62) * (0.5 + 0.5 * N.y);

@@ -294,7 +294,7 @@ class TerraceRenderer(
         val sorted = board.tiles.values
             .filter { it.kind != TileKind.EMPTY }
             .sortedWith(
-                compareBy<Tile>({ SceneMetrics.centerZ(it.y, board.height) }, { it.x })
+                compareBy<Tile> { SceneMetrics.centerZ(it.y, board.height) }.thenBy { it.x }
             )
         for (tile in sorted) {
             drawTile(board, tile, cube)

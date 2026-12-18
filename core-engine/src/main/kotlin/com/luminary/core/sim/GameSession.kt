@@ -115,7 +115,6 @@ class GameSession(
         val old = current
         redoStack.addLast(Snapshot(old.board, old.harmonicChain))
         val snapshot = history.removeLast()
-        val result = solver.solve(level.width, level.height, snapshot.board.tiles)
         revision += 1
         current = stateFor(
             level = level,
@@ -140,7 +139,6 @@ class GameSession(
         if (history.size >= MAX_HISTORY) history.removeFirst()
         history.addLast(Snapshot(old.board, old.harmonicChain))
         val snapshot = redoStack.removeLast()
-        val result = solver.solve(level.width, level.height, snapshot.board.tiles)
         revision += 1
         current = stateFor(
             level = level,
