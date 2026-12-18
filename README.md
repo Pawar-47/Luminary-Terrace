@@ -29,7 +29,17 @@ bash ./gradlew lintDebug assembleDebug
 bash ./gradlew assembleRelease
 ```
 
-Android Studio and CI can also drive the same tasks with the Gradle 8.9 toolchain. Release builds run R8 with the rules in `app/proguard-rules.pro`. CI runs the same verification and uploads the debug and release APK artifacts.
+Android Studio and CI can also drive the same tasks with the Gradle 8.9 toolchain. Release builds run R8 with the rules in `app/proguard-rules.pro`. `.github/workflows/android-ci.yml` runs the solver tests, Android Lint and both APK assemblies, then uploads the debug and release APKs as the `luminary-terrace-apks` artifact.
+
+## Verification checklist
+
+- **Frame pacing:** `TerraceSurfaceView` drives rendering from `Choreographer` vsync callbacks with `RENDERMODE_WHEN_DIRTY`; `TerraceRenderer` clamps delta time to 1/240–1/30 s so springs and beam glow stay stable at 60 and 120 Hz.
+- **Shader warm-up:** `TerraceRenderer.onSurfaceCreated` compiles, links and binds the diorama, beam and backdrop programs before the first interactive frame, while the title fade-in runs.
+- **Cutouts & insets:** `MainActivity` enables edge-to-edge with transparent system bars and short-edge cutout mode; every screen pads with `WindowInsets.safeDrawing`.
+- **Thermals:** `PowerManager.OnThermalStatusChangedListener` drops the render scale to 0.92x on moderate thermal load and 0.85x on severe or worse, then blits the offscreen target back to a full-size surface.
+- **Haptics & audio:** mass-mapped `VibrationEffect.Composition` primitives on API 31+ with a one-shot fallback; procedural 48 kHz `AudioTrack` foley and pentatonic synthesis with audio-focus ducking and independent music/SFX mute and volume.
+- **Solver parity:** `LevelSolvabilityTest` proves every catalog and daily level starts unsolved, has a par solution matching its par count, and solves through `BoardMoves.applyAll`; `GameSessionTest` covers 1,000 random legal moves with undo/redo and critically damped spring settling.
+- **Offline & privacy:** `AndroidManifest.xml` requests only `VIBRATE`; no ads, paywalls, analytics or tracking SDKs are included.
 
 ## Controls
 
