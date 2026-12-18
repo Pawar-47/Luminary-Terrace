@@ -26,10 +26,6 @@ class SpringValue(
         velocity = 0f
     }
 
-    fun setTarget(newTarget: Float) {
-        target = newTarget
-    }
-
     fun update(dtSeconds: Float) {
         val dt = dtSeconds.coerceIn(0f, 0.05f)
         if (dt <= 0f) return

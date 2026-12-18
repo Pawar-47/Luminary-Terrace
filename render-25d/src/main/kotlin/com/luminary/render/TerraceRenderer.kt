@@ -231,7 +231,7 @@ class TerraceRenderer(
                 oldTile.y != tile.y
             if (changed) {
                 animation.snapTo(0.86f)
-                animation.setTarget(1f)
+                animation.target = 1f
             }
         }
 
@@ -243,7 +243,7 @@ class TerraceRenderer(
         val hadBeams = oldResult?.beams?.isNotEmpty() == true
         val hasBeams = command.result.beams.isNotEmpty()
         if (hasBeams && !hadBeams) beamGlow.snapTo(0.08f)
-        beamGlow.setTarget(if (hasBeams) 1f else 0f)
+        beamGlow.target = if (hasBeams) 1f else 0f
 
         board = command.board
         result = command.result
