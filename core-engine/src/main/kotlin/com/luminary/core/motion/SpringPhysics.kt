@@ -19,7 +19,7 @@ class SpringValue(
     var velocity: Float = 0f
         private set
 
-    private val omega: Float = (2.0 * PI * frequencyHz.coerceAtLeast(0.1)).toFloat()
+    private val omega: Float = (2.0 * PI * frequencyHz.coerceAtLeast(0.1f)).toFloat()
 
     fun snapTo(newValue: Float) {
         value = newValue
